@@ -41,7 +41,7 @@ button:
             wait_time: 0ms
 
   - platform: template
-    name: "RF Stop"
+    name: "TV Stop"
     id: rf_shade_stop
     icon: mdi:stop
     on_press:
@@ -53,7 +53,7 @@ button:
             wait_time: 0ms
 
   - platform: template
-    name: "RF Down"
+    name: "TV Down"
     id: rf_shade_down
     icon: mdi:arrow-down-bold
     on_press:
