@@ -30,7 +30,7 @@ button:
 
   - platform: template
     name: "TV Up"
-    id: rf_shade_up
+    id: rf_tv_up
     icon: mdi:arrow-up-bold
     on_press:
       - remote_transmitter.transmit_raw:
