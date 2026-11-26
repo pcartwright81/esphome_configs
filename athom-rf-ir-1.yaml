@@ -20,7 +20,7 @@ button:
           command_repeats: 1
 
   - platform: template
-    name: "IR OFF"
+    name: "Candles Off"
     on_press:
       - remote_transmitter.transmit_nec:
           transmitter_id: ir_transmitter
