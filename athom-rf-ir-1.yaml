@@ -42,7 +42,7 @@ button:
 
   - platform: template
     name: "TV Stop"
-    id: rf_shade_stop
+    id: rf_tv_stop
     icon: mdi:stop
     on_press:
       - remote_transmitter.transmit_raw:
@@ -54,7 +54,7 @@ button:
 
   - platform: template
     name: "TV Down"
-    id: rf_shade_down
+    id: rf_tv_down
     icon: mdi:arrow-down-bold
     on_press:
       - remote_transmitter.transmit_raw:
