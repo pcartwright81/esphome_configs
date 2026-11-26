@@ -11,7 +11,7 @@ packages:
 
 button:
   - platform: template
-    name: "Cna"
+    name: "Candles On"
     on_press:
       - remote_transmitter.transmit_nec:
           transmitter_id: ir_transmitter
