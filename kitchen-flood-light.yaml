@@ -1,8 +1,0 @@
-substitutions:
-  device_name: kitchen-flood-light
-  friendly_name: Kitchen Flood Light
-  icon: mdi:light
-  room: Kitchen
-
-packages:
-  device_basis: !include templates/treatlife_single_pole_light.yaml

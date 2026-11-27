@@ -1,0 +1,8 @@
+substitutions:
+  device_name: nook-light
+  friendly_name: Nook Light
+  icon: mdi:lightbulb
+  room: Nook
+
+packages:
+  device_basis: !include templates/treatlife_single_pole_light.yaml

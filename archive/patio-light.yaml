@@ -1,0 +1,8 @@
+substitutions:
+  device_name: patio-light
+  friendly_name: Patio Light
+  icon: mdi:lightbulb
+  room: Patio
+
+packages:
+  device_basis: !include templates/treatlife_single_pole_light.yaml

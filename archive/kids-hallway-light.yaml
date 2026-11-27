@@ -1,0 +1,8 @@
+substitutions:
+  device_name: kids-hallway-light
+  friendly_name: Kids Hallway Light
+  icon: mdi:lightbulb
+  room: Kids Hallway
+
+packages:
+  device_basis: !include templates/treatlife_single_pole_light.yaml

@@ -1,0 +1,8 @@
+substitutions:
+  device_name: driveway-light
+  friendly_name: Driveway Light
+  icon: mdi:lightbulb
+  room: Driveway
+
+packages:
+  device_basis: !include templates/treatlife_single_pole_light.yaml

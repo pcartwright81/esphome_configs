@@ -38,6 +38,8 @@ mdns:
 api:
   encryption:
     key: !secret encryption_key
+  custom_services: true
+  homeassistant_services: true
 
 ota:
   - platform: esphome
@@ -47,6 +49,7 @@ safe_mode:
 
 logger:
   level: ${log_level}
+  boot_log_level: ${log_level}
   baud_rate: 0
 
 sensor:

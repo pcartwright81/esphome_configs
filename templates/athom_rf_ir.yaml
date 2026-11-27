@@ -2,7 +2,7 @@ packages:
   device_basis: !include network_ha_config.yaml
   climate_optional: !include ${climate_package}
 
-substitutions:  
+substitutions:
   device_description: "athom esp32 RF433 IR Remote"
   project_name: "China Athom Technology.Athom RF IR Remote"
   project_version: "v3.0.0"
@@ -40,6 +40,16 @@ esp32:
 preferences:
   flash_write_interval: 1min
 
+globals:
+  - id: is_rf_learning_mode
+    type: bool
+    restore_value: no
+    initial_value: "false"
+  - id: rf_signal_select_index
+    type: int
+    restore_value: yes
+    initial_value: "10"
+
 esp32_ble_tracker:
   scan_parameters:
     continuous: false
@@ -53,21 +63,47 @@ bluetooth_proxy:
 remote_receiver:
   - pin:
       number: ${RF_RX_PIN}
-      inverted: true
-    dump: all
-    tolerance: 25%
+    dump: rc_switch
+    filter: 50us
+    idle: 10ms
+    tolerance: 50%
     id: rf_receiver
+    on_rc_switch:
+      - lambda: |-
+          if (id(is_rf_learning_mode)) {
+            std::vector<int> d;
+            d.push_back((int) x.protocol);
+            d.push_back((int) (x.code >> 32));
+            d.push_back((int) (x.code & 0xFFFFFFFF));
+            id(signal_nvs).save_to_nvs(id(rf_signal_select_index), d);
+            ESP_LOGI("RF_LEARNING", "Learned protocol=%u code=%llu slot=%d",
+                     x.protocol, (unsigned long long) x.code, id(rf_signal_select_index));
+            id(is_rf_learning_mode) = false;
+            id(rf_status_text).publish_state("Signal learned!");
+          }
+    on_raw:
+      then:
+        - lambda: |-
+            if (id(rf_capture_mode).state) {
+              std::string out;
+              for (size_t i = 0; i < x.size(); i++) {
+                if (i > 0) out += ", ";
+                out += std::to_string(x[i]);
+              }
+              ESP_LOGI("RF_RAW", "Received: %s", out.c_str());
+            }
 
   - pin:
       number: ${IR_RX_PIN}
       inverted: true
-    dump: all
+    dump: [nec, samsung, lg, sony, rc_switch, raw]
     tolerance: 25%
     id: ir_receiver
 
 remote_transmitter:
   - pin:
       number: ${RF_TX_PIN}
+      inverted: false
     carrier_duty_percent: 100%
     non_blocking: true
     id: rf_transmitter
@@ -135,8 +171,34 @@ button:
     id: button_safe_mode
     entity_category: config
 
+text_sensor:
+  - platform: template
+    name: "RF Learning Status"
+    id: rf_status_text
+    icon: mdi:information
+
 light:
   - platform: status_led
     name: "Status LED"
     disabled_by_default: true
     pin: ${LED_PIN}
+
+external_components:
+  - source: github://NicoIIT/esphome-ble_adv_proxy
+  - source: github://athom-tech/esp32-configs@main
+    components: [Flash_comp]
+
+ble_adv_proxy:
+  use_max_tx_power: true
+
+switch:
+  - platform: template
+    name: "RF Capture Mode"
+    id: rf_capture_mode
+    optimistic: true
+    turn_on_action:
+      - delay: 15s
+      - switch.turn_off: rf_capture_mode
+
+Flash_comp:
+  id: signal_nvs

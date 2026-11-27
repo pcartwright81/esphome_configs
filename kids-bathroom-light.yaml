@@ -1,8 +1,0 @@
-substitutions:
-  device_name: kids-bathroom-light
-  friendly_name: Kids Bathroom Light
-  icon: mdi:lightbulb
-  room: Kids Bathroom
-
-packages:
-  device_basis: !include templates/treatlife_dimmer.yaml
